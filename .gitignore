@@ -1,0 +1,87 @@
+# --- Plugin build results --------------------------------------------------
+
+# Directory where build.sh places ready plugins, and the final archive
+/release/
+/plugins-*.tar.gz
+/plugins-*.tar.xz
+
+# Compiled Double Commander plugins
+*.wcx
+*.wdx
+*.wfx
+*.wlx
+*.wlx64
+*.dsx
+
+# --- Free Pascal / Lazarus ------------------------------------------------
+
+# Object files and compiled units
+*.o
+*.ppu
+*.or
+*.compiled
+*.rsj
+*.a
+
+# Generated resource files
+*.res
+!wfx/rclone/src/rclone.res
+
+# Directories where FPC/Lazarus writes units and objects
+wcx/*/lib/
+wdx/*/lib/
+wfx/*/lib/
+wlx/*/lib/
+
+# --- C / C++ / system libraries -------------------------------------------
+
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.obj
+*.lib
+# Exception: LuaZip libraries shipped with fb2wdx for Windows
+!wdx/fb2wdx/LuaZip-win/
+!wdx/fb2wdx/LuaZip-win/**/*.dll
+
+# Ignored build files of the rclone library and other C projects
+*.gcda
+*.gcno
+*.lo
+*.la
+
+# --- Rust ----------------------------------------------------------------
+
+# crx_wdx also has its own .gitignore with /target and /Cargo.lock
+target/
+
+# --- CMake ---------------------------------------------------------------
+
+# CMake build directories for plugins
+wlx/*/build/
+build/
+!wfx/rclone/build/
+!wfx/rclone/build/*
+
+# Typical CMake artifacts outside the build directory
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+_deps/
+compile_commands.json
+
+# --- Other ---------------------------------------------------------------
+
+# Logs and temporary files
+*.log
+!wlx/logview/sample.log
+*.tmp
+*.swp
+*~
+
+# IDE/editor files
+*.lps
+.lazarus/
