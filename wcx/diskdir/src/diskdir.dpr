@@ -4,7 +4,7 @@ library diskdir;
 {$include calling.inc}
 
 uses
-  SysUtils, Classes, WcxPlugin, Extension, UnixUtil, BaseUnix;
+  SysUtils, Classes, DateUtils, WcxPlugin, Extension, UnixUtil, BaseUnix;
 
 var
   gStartupInfo: TExtensionStartupInfo;
@@ -102,12 +102,16 @@ type
 
 procedure PackTime(var T: TDateTime1; var P: Longint);
 begin
-  P:= LocalToEpoch(T.Year, T.Month, T.Day, T.Hour, T.Min, T.Sec);
+  P:= DateTimeToUnix(EncodeDateTime(T.Year, T.Month, T.Day,
+    T.Hour, T.Min, T.Sec, 0), False);
 end;
 
 procedure UnpackTime(P: Longint; var T: TDateTime1);
+var
+  MSec: Word;
 begin
-  EpochToLocal(P, T.Year, T.Month, T.Day, T.Hour, T.Min, T.Sec);
+  DecodeDateTime(UnixToDateTime(P, False),
+    T.Year, T.Month, T.Day, T.Hour, T.Min, T.Sec, MSec);
 end;
 
 function ReadHeader(hArcData:TArcHandle;var HeaderData:THeaderData):longint; dcpcall;
